@@ -62,13 +62,9 @@
 
     <div class="icon-grid">
       <template x-for="(icon, index) in filteredIcons()" :key="icon">
-        <a href="#"
-          class="hint--top hint--rounded hint--no-animate icon"
-          @click.prevent="clickHandler(icon, $el)"
-          :aria-label="formatTooltip(icon)"
-        >
-          <img :src="`https://raw.githubusercontent.com/godotengine/godot/${engineVersion}/${icon}.svg`"
-            loading="lazy">
+        <a href="#" class="hint--top hint--rounded hint--no-animate icon" @click.prevent="clickHandler(icon, $el)"
+          :aria-label="formatTooltip(icon)">
+          <img :src="`https://raw.githubusercontent.com/godotengine/godot/${engineVersion}/${icon}.svg`" loading="lazy">
         </a>
       </template>
     </div>
@@ -91,7 +87,7 @@
       return {
         // The Godot editor version to display icons for.
         // TODO: Provide a dropdown to select the editor version, including `master`.
-        engineVersion: "4.7",
+        engineVersion: "4.8",
 
         // The icon filter search string.
         iconFilter: "",
@@ -166,6 +162,7 @@
           "editor/icons/AudioBusLayout",
           "editor/icons/AudioBusMute",
           "editor/icons/AudioBusSolo",
+          "editor/icons/AudioEffect",
           "editor/icons/AudioListener2D",
           "editor/icons/AudioListener3D",
           "editor/icons/AudioMute",
@@ -208,6 +205,7 @@
           "editor/icons/BoneMapperHandle",
           "editor/icons/BoneMapperHandleCircle",
           "editor/icons/BoneMapperHandleSelected",
+          "editor/icons/BoneSpaceAdjuster3D",
           "editor/icons/BoneTwistDisperser3D",
           "editor/icons/bool",
           "editor/icons/BoxContainer",
@@ -249,6 +247,7 @@
           "editor/icons/ClassList",
           "editor/icons/Clear",
           "editor/icons/Close",
+          "editor/icons/CloseScene",
           "editor/icons/CodeEdit",
           "editor/icons/CodeFoldDownArrow",
           "editor/icons/CodeFoldedRightArrow",
@@ -343,6 +342,7 @@
           "editor/icons/DirectionalLight2D",
           "editor/icons/DirectionalLight3D",
           "editor/icons/DistractionFree",
+          "editor/icons/Download",
           "editor/icons/DPITexture",
           "editor/icons/DragHandle",
           "editor/icons/DrawableTexture2D",
@@ -376,6 +376,9 @@
           "editor/icons/EditorScriptPicker",
           "editor/icons/EditorSpinSlider",
           "editor/icons/EditPivot",
+          "editor/icons/EmbedDisabled",
+          "editor/icons/EmbedFloating",
+          "editor/icons/EmbedFused",
           "editor/icons/Enum",
           "editor/icons/Environment",
           "editor/icons/Eraser",
@@ -580,6 +583,8 @@
           "editor/icons/InterpCubicAngle",
           "editor/icons/InterpLinear",
           "editor/icons/InterpLinearAngle",
+          "editor/icons/InterpMakima",
+          "editor/icons/InterpMakimaAngle",
           "editor/icons/InterpRaw",
           "editor/icons/InterpWrapClamp",
           "editor/icons/InterpWrapLoop",
@@ -605,6 +610,7 @@
           "editor/icons/KeyboardError",
           "editor/icons/KeyboardLabel",
           "editor/icons/KeyboardPhysical",
+          "editor/icons/KeyboardTab",
           "editor/icons/KeyCall",
           "editor/icons/KeyEasedSelected",
           "editor/icons/KeyInvalid",
@@ -628,6 +634,8 @@
           "editor/icons/Label",
           "editor/icons/Label3D",
           "editor/icons/LabelSettings",
+          "editor/icons/Light2D",
+          "editor/icons/Light3D",
           "editor/icons/LightmapGI",
           "editor/icons/LightmapGIData",
           "editor/icons/LightmapProbe",
@@ -656,6 +664,7 @@
           "editor/icons/Marker3D",
           "editor/icons/MarkerSelected",
           "editor/icons/MatchCase",
+          "editor/icons/MatchWord",
           "editor/icons/MaterialPreviewCube",
           "editor/icons/MaterialPreviewLight1",
           "editor/icons/MaterialPreviewLight2",
@@ -688,6 +697,15 @@
           "editor/icons/ModifierBoneTarget3D",
           "editor/icons/Modifiers",
           "editor/icons/Mouse",
+          "editor/icons/MouseButtonLeft",
+          "editor/icons/MouseButtonMiddle",
+          "editor/icons/MouseButtonRight",
+          "editor/icons/MouseButtonWheelDown",
+          "editor/icons/MouseButtonWheelLeft",
+          "editor/icons/MouseButtonWheelRight",
+          "editor/icons/MouseButtonWheelUp",
+          "editor/icons/MouseButtonXButton1",
+          "editor/icons/MouseButtonXButton2",
           "editor/icons/MoveDown",
           "editor/icons/MoveLeft",
           "editor/icons/MovePoint",
@@ -723,7 +741,6 @@
           "editor/icons/NodeWarnings2",
           "editor/icons/NodeWarnings3",
           "editor/icons/NodeWarnings4Plus",
-          "editor/icons/NonFavorite",
           "editor/icons/Notification",
           "editor/icons/NotificationDisabled",
           "editor/icons/Object",
@@ -861,6 +878,8 @@
           "editor/icons/Redo",
           "editor/icons/ReferenceRect",
           "editor/icons/ReflectionProbe",
+          "editor/icons/RegEx",
+          "editor/icons/RegExMatch",
           "editor/icons/RegionEdit",
           "editor/icons/Reload",
           "editor/icons/ReloadSmall",
@@ -909,6 +928,7 @@
           "editor/icons/ShapeCast3D",
           "editor/icons/Shortcut",
           "editor/icons/ShowInFileSystem",
+          "editor/icons/SidebarLeft",
           "editor/icons/Signal",
           "editor/icons/Signals",
           "editor/icons/SignalsAndGroups",
@@ -994,14 +1014,6 @@
           "editor/icons/ThemeSelectFull",
           "editor/icons/ThumbnailWait",
           "editor/icons/ThumbsUp",
-          "editor/icons/TileChecked",
-          "editor/icons/TileMap",
-          "editor/icons/TileMapDock",
-          "editor/icons/TileMapHighlightSelected",
-          "editor/icons/TileMapLayer",
-          "editor/icons/TileSelection",
-          "editor/icons/TileSet",
-          "editor/icons/TileUnchecked",
           "editor/icons/Time",
           "editor/icons/TimelineHandle",
           "editor/icons/TimelineIndicator",
@@ -1025,6 +1037,7 @@
           "editor/icons/TrackColor",
           "editor/icons/TrackContinuous",
           "editor/icons/TrackDiscrete",
+          "editor/icons/Trail3D",
           "editor/icons/Transform2D",
           "editor/icons/Transform3D",
           "editor/icons/TransitionEnd",
@@ -1084,6 +1097,7 @@
           "editor/icons/VisualInstance3D",
           "editor/icons/VisualShader",
           "editor/icons/VisualShaderGraphTextureUniform",
+          "editor/icons/VisualShaderGroup",
           "editor/icons/VisualShaderNodeBooleanUniform",
           "editor/icons/VisualShaderNodeColorConstant",
           "editor/icons/VisualShaderNodeColorOp",
@@ -1166,8 +1180,14 @@
           "modules/noise/icons/Noise",
           "modules/noise/icons/NoiseTexture2D",
           "modules/noise/icons/NoiseTexture3D",
-          "modules/regex/icons/RegEx",
-          "modules/regex/icons/RegExMatch",
+          "modules/tilemap/icons/TileChecked",
+          "modules/tilemap/icons/TileMap",
+          "modules/tilemap/icons/TileMapDock",
+          "modules/tilemap/icons/TileMapHighlightSelected",
+          "modules/tilemap/icons/TileMapLayer",
+          "modules/tilemap/icons/TileSelection",
+          "modules/tilemap/icons/TileSet",
+          "modules/tilemap/icons/TileUnchecked",
         ],
       };
     }
